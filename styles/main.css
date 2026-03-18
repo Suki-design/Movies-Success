@@ -1,0 +1,169 @@
+@import 'bubble-chart.css';
+@import 'bump-chart.css';
+@import 'scatter-plot.css';
+@import 'choropleth-map.css';
+/*  typography */
+body {
+    font-family: 'Xanh Mono', serif;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #000000;
+    background-color: #f3f4f6;
+    margin: 0;
+    padding: 1rem;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: #000000;
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 5rem 0 1.5rem;
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* layout */
+.container {
+    max-width: 1800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    box-sizing: border-box;
+    background-color: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+section {
+    margin-bottom: 5rem;
+}
+
+/* Header styles */
+header {
+    text-align: center;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.introduction {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #000000;
+    font-size: 1.5rem;
+}
+
+/* Chart grid layout - side by side on larger screens */
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    width: 100%;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .chart-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Chart container styles*/
+.chart-container {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* All chart dimensions */
+#bump-chart, #scatter-plot, #circular-heatmap, #choropleth-map {
+    background-color: #f9fafb;
+    border-radius: 0.25rem;
+    width: 100%;
+    max-width: 800px;
+}
+
+/* Chart description styles */
+.chart-description {
+    margin-top: 0.2rem;
+    font-size: 0.875rem;
+    color: #000000;
+}
+
+/* Analysis text section */
+.analysis-text {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    margin: 4rem auto;
+    max-width: 1200px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Conclusion section */
+.conclusion {
+    text-align: center;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Full width container modifications */
+.full-width {
+    margin-top: 2rem;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#bubble-chart {
+    width: 100%;
+    max-width: 1600px;
+}
+
+/* Conclusion styling */
+.conclusion strong {
+    font-weight: 700;
+}
+
+.conclusion em {
+    font-style: italic;
+}
+
+/* all chart titles should share the same font */
+.label-title {
+    font-weight: bold;
+    font-family: Arial;
+    font-size: 16px;
+    text-align: center;
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trends in Movies Success</title>
+    <!-- Google Fonts for typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- loading D3.js library -->
+    <script src="libs/d3/d3.v7.min.js"></script>
+    <script src="https://d3js.org/topojson.v3.min.js"></script>
+    <!-- loading styles -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Trends in Movies Success</h1>
+            <div class="introduction">
+                <p>Hi there, adventurer! Welcome to this dashboard, where we explore the age-old question: What makes a movie successful? While we may not have all the answers (time is, after all, limited), there's plenty of insight to uncover.
+
+                    Imagine it's still 2017—no movie beyond this year exists yet. With that in mind, let's dive into the financial metrics behind successful films. As you explore the charts, pay attention to which genres have been the most profitable and how trends have evolved over the past three decades. And who knows? Hover over the data, and you just might rediscover a favorite film from 1988!
+                    </p>
+                <p><em>Dataset sourced from <a href="https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset/data?select=movies_metadata.csv" target="_blank">Kaggle</a></em>.</p>
+            </div>
+        </header>
+
+        <!-- financial metrics  -->
+        <section class="financial-metrics">
+            <h2>Financial Metrics</h2>
+
+            <div class="chart-grid">
+                <!-- Bump chart container -->
+                <div class="chart-container">
+                    <div id="bump-chart">
+                        <div class="label-title">
+                            Movie profit based on genres over a 10 year span
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scatter plot container -->
+                <div class="chart-container">
+                    <div id="scatter-plot">
+                        <div id="scatter-radio">
+                            <!-- radio button to pick visualisation based on region -->
+                            <label for="all">All</label>
+                            <input type="radio" value="all" id="all" name="productionCountry" checked>
+                            <label for="us">US</label>
+                            <input type="radio" value="us" id="us" name="productionCountry">
+                            <label for="rest">Rest of the world</label>
+                            <input type="radio" value="rest" id="rest" name="productionCountry">
+                            <!-- select dropdown to filter bump and scatter plot charts by 10 year spans -->
+                            <span style="font-size: large;">Select Year Span
+                                <select id="yearSpanSelect">
+                                    <option value="1">2008 - 2017</option>
+                                    <option value="2">1998 - 2007</option>
+                                    <option value="3">1988 - 1997</option>
+                                </select>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container full-width">
+                <div id="bubble-chart"></div>
+            </div>
+        </section>
+
+        <!-- Text section for discussion -->
+        <section class="analysis-text">
+            <p>Whew! That was quite a ride—so many numbers to crunch! Here are some interesting observations</p>
+            <p><ul>
+                <li><strong>Comedy</strong> maintains top-3 profitable genres across decades</li>
+                <li>U.S. films cost nearly double compared to other countries</li>
+                <li>Higher budgets ≠ guaranteed success</li>
+                <li>Drama leads in production volume with <strong>2,100</strong>, yet Adventure and Action genres generate the highest total revenues <em>($195.9B and $195.8B respectively)</em></li>
+                <li>Horror shows both the lowest average rating <strong>(5.8)</strong> and lowest total revenue <em>($28.7B)</em> among all genres</li>
+            </ul></p>      
+            </p>So, if bigger budgets don't guarantee success, what else could we explore? Maybe some qualitative metrics will shed more light…</p>
+        </section>
+
+        <!-- Qualitative metrics section containing two charts -->
+        <section class="qualitative-metrics">
+            <h2>Qualitative Metrics</h2>
+
+            <!-- Chart grid layout -->
+            <div class="chart-grid">
+                <!-- Circular heatmap container -->
+                <div class="chart-container">
+                    <div id="circular-heatmap"></div>
+                    <div><p class="label-title">Release timing information based on <strong>Top</strong> 1,000 rated movies by Audience Vote Average :)</p></div>
+                </div>
+
+                <!-- Choropleth map container -->
+                <div class="chart-container">
+                    <div id="choropleth-map"></div>
+                    <div><p class="label-title">Geographical details based on <strong>Bottom</strong> 1,000 ranked movies by Vote average :(</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- conclusion -->
+        <section class="conclusion">
+            <h2>Key Insights</h2>
+            <p><strong>Release Timing:</strong> While most higher rated movies were produced on Friday, Saturday classics like <em>'Empire Strikes Back'</em> achieve highest ratings. December peaks at <em>169 movies</em> making the list while January dips to only <em>38</em>.</p>
+            
+            <p><strong>Global Production:</strong> Ukraine, South Korea and Argentina have produced the least rated movies from the dataset, yet like most countries with darker colours, they represent very few films.</p>
+            
+            <p>U.S. leads with <em>913 movies</em> in the list of bottom 1,000, while India shows success from the audience perspective with just <em>24 films</em> out of 127 averaging <em>132 minutes</em> (the longest runtime globally).</p>
+            
+            <p><strong>In conclusion:</strong></p>
+            <ul>
+                <li>Success factors vary by era</li>
+                <li>Release timing matters <em>less than film quality</em></li>
+                <li>Countries producing more films will naturally have more hits and misses <em>(Sorry USA!)</em></li>
+                <li>India's longer runtime suggests cultural preferences will survive in the movie industry</li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- loading main.js script -->
+    <script type="module" src="scripts/main.js"></script>
+</body>
+
+</html>
